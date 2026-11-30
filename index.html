@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CARESPEAK — Understand Care. In Your Language.</title>
+<style>
+:root{--blue:#2357c6;--blue2:#eaf0ff;--ink:#182238;--muted:#667085;--line:#e6eaf0;--bg:#f5f7fb;--green:#16845b;--red:#b54735}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.tag{font-size:12px;color:var(--muted)}
+.pill{background:#e8f7ef;color:var(--green);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+main{max-width:1180px;margin:26px auto;padding:0 20px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}.hero h2{font-size:28px;line-height:1.15;margin:0 0 8px}.hero p{margin:0;color:var(--muted);max-width:700px}
+.layout{display:grid;grid-template-columns: minmax(0,1.45fr) minmax(300px,.85fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #172b4d08}.card h3{font-size:17px;margin:0 0 14px}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px;color:#344054}select,input,textarea{width:100%;border:1px solid #d7deea;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:white}button.secondary{background:var(--blue2);color:var(--blue)}button.ghost{background:#f2f4f7;color:#344054}button.danger{background:#fff0ed;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.question{display:flex;gap:8px}.question input{flex:1}.question button{white-space:nowrap}
+.chat{background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:14px;min-height:220px;max-height:370px;overflow:auto;margin-top:14px}.bubble{max-width:92%;padding:11px 13px;border-radius:13px;margin:8px 0;white-space:pre-wrap}.assistant{background:#fff;border:1px solid var(--line)}.user{background:var(--blue);color:#fff;margin-left:auto}.bubble small{display:block;opacity:.7;font-size:11px;margin-bottom:4px}.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}.status.live{color:var(--green);font-weight:700}
+.info{background:#f8fafc;border:1px solid var(--line);padding:12px;border-radius:11px;font-size:13px;color:#475467}.info strong{color:var(--ink)}.instruction{white-space:pre-wrap;font-size:13px;color:#475467;max-height:210px;overflow:auto;background:#fafbfc;padding:12px;border-radius:10px;border:1px solid var(--line)}
+.metric{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}.metric strong{font-size:18px}
+.queue-item{border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:9px;font-size:13px}.queue-item p{margin:5px 0;color:#475467}.queue-item small{color:var(--muted)}
+footer{max-width:1180px;margin:18px auto 34px;padding:0 20px;color:var(--muted);font-size:12px}
+.modalnote{font-size:12px;color:var(--muted)}.sectiongap{margin-top:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}header{padding:14px 18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">C</div><div><h1>CARESPEAK</h1><div class="tag">Understand Care. In Your Language.</div></div></div>
+ <span class="pill">● Demo prototype</span>
+</header>
+<main>
+ <section class="hero">
+  <div><h2>Care instructions, made understandable.</h2><p>Ask questions by voice or text. CARESPEAK answers only from the sample, doctor-approved discharge plan loaded for this demo—and flags anything it cannot verify.</p></div>
+  <span class="pill">Healthcare access</span>
+ </section>
+ <div class="layout">
+  <section class="card">
+   <div class="toprow"><h3>Patient assistant</h3><span class="tag" id="patientLabel">Demo patient · P-001</span></div>
+   <label for="language">Preferred language</label>
+   <select id="language"><option value="en-IN">English</option><option value="ta-IN">தமிழ் (Tamil)</option><option value="hi-IN">हिन्दी (Hindi)</option></select>
+   <div class="info" style="margin-top:12px"><strong>How to try it</strong><br>Ask: “When should I take my medicine?”, “When is my follow-up?”, or “What should I do if I have a fever?” Try an unrelated question to see safe escalation.</div>
+   <label for="question">Ask CARESPEAK</label>
+   <div class="question"><input id="question" placeholder="Type your question here…" /><button id="sendBtn">Ask</button></div>
+   <div class="actions"><button class="secondary" id="micBtn">🎙 Speak</button><button class="secondary" id="repeatBtn">🔊 Repeat answer</button><button class="ghost" id="clearBtn">Clear chat</button></div>
+   <div class="status" id="voiceStatus">Voice input depends on browser support and microphone permission.</div>
+   <div class="chat" id="chat" aria-live="polite">
+    <div class="bubble assistant"><small>CARESPEAK</small>Hello! I can explain the discharge instructions in your selected language. What would you like to understand?</div>
+   </div>
+   <div class="info" style="margin-top:12px">
+    <div class="toprow"><strong>Patient understanding check</strong><span class="tag">Teach-back</span></div>
+    <p id="quizPrompt" style="margin:7px 0;color:#667085">Ask a question first. Then CARESPEAK can check understanding of that instruction.</p>
+    <select id="quizAnswer" aria-label="Understanding check answer"><option value="">Choose an answer…</option></select>
+    <div class="actions"><button class="secondary" id="checkBtn" disabled>Check my understanding</button></div>
+    <div id="quizFeedback" class="hint"></div>
+   </div>
+   <p class="hint">For the demo, answers are selected from a small set of reviewed sample instructions. This is not a diagnostic or emergency service.</p>
+  </section>
+  <aside>
+   <section class="card">
+    <h3>Discharge plan</h3>
+    <div class="toprow"><span class="tag">Sample data · fictional patient</span><button class="ghost" id="resetPlanBtn">Reset sample</button></div>
+    <div class="instruction" id="planText"></div>
+    <label for="uploadPlan">Load a plain-text discharge plan (.txt)</label>
+    <input type="file" id="uploadPlan" accept=".txt,text/plain" />
+    <p class="modalnote">Only use fictional or properly de-identified information. Uploaded text stays in this browser session and is not sent to a server.</p>
+   </section>
+   <section class="card sectiongap">
+    <div class="toprow"><h3>Care-team follow-ups</h3><span class="pill" id="queueCount">0 open</span></div>
+    <div class="metric"><span>Questions needing review</span><strong id="totalCount">0</strong></div>
+    <div id="queue"><p class="hint">No questions escalated yet.</p></div>
+    <div class="actions"><button class="secondary" id="exportBtn">Export follow-ups (.csv)</button><button class="ghost" id="clearQueueBtn">Clear demo queue</button></div>
+   </section>
+  </aside>
+ </div>
+</main>
+<footer><strong>Safety note:</strong> CARESPEAK is a hackathon prototype using fictional sample data. It does not replace a clinician, verify prescriptions, or contact a real hospital. In a real deployment, the hospital must approve the source documents, secure patient data, authenticate care-team access, and define escalation response times.</footer>
+<script>
+const samplePlan = `Patient: Demo Patient (P-001) — fictional
+Discharge summary: Recovery at home after a minor procedure.
+
+MEDICINES
+• Take the prescribed tablet after food, twice a day, for 5 days.
+• Do not take an extra dose if you miss one. Contact the care team for advice.
+
+FOLLOW-UP
+• Attend the outpatient follow-up appointment on 7 December 2026 at 10:00 AM.
+
+WHEN TO CONTACT THE HOSPITAL
+• Contact the hospital care team if you develop a fever, increasing pain, redness, swelling, or discharge from the wound.
+• For severe symptoms or an immediate emergency, seek urgent medical care.
+
+ACTIVITY
+• Rest at home and follow the activity limits given by your treating clinician.`;
+const answers = {
+ medicine: {
+  "en-IN":"The sample discharge plan says to take the prescribed tablet after food, twice a day, for 5 days. Do not take an extra dose if you miss one. Contact your care team for advice.",
+  "ta-IN":"மருத்துவமனை வெளியேற்றத் திட்டத்தின்படி, பரிந்துரைக்கப்பட்ட மாத்திரையை உணவுக்குப் பிறகு, தினமும் இரண்டு முறை, 5 நாட்களுக்கு எடுத்துக்கொள்ள வேண்டும். ஒரு டோஸ் தவறினால் கூடுதல் டோஸ் எடுக்க வேண்டாம். ஆலோசனைக்கு மருத்துவக் குழுவைத் தொடர்புகொள்ளுங்கள்.",
+  "hi-IN":"नमूना डिस्चार्ज योजना के अनुसार, निर्धारित गोली भोजन के बाद दिन में दो बार, 5 दिनों तक लें। खुराक छूट जाए तो अतिरिक्त खुराक न लें। सलाह के लिए अपनी देखभाल टीम से संपर्क करें."
+ },
+ followup:{
+  "en-IN":"Your sample discharge plan says your outpatient follow-up is on 7 December 2026 at 10:00 AM.",
+  "ta-IN":"உங்கள் மாதிரி வெளியேற்றத் திட்டத்தின்படி, வெளிநோயாளர் பின்தொடர் சந்திப்பு 7 டிசம்பர் 2026 அன்று காலை 10:00 மணிக்கு உள்ளது.",
+  "hi-IN":"आपकी नमूना डिस्चार्ज योजना के अनुसार, आपकी फॉलो-अप मुलाकात 7 दिसंबर 2026 को सुबह 10:00 बजे है."
+ },
+ fever:{
+  "en-IN":"The plan says to contact the hospital care team if you develop a fever, increasing pain, redness, swelling, or wound discharge. If symptoms are severe or this is an emergency, seek urgent medical care.",
+  "ta-IN":"காய்ச்சல், அதிகரிக்கும் வலி, சிவப்பு, வீக்கம் அல்லது காயத்திலிருந்து திரவம் வெளியேறுதல் ஏற்பட்டால் மருத்துவமனை பராமரிப்புக் குழுவைத் தொடர்புகொள்ள வேண்டும் என்று திட்டம் கூறுகிறது. அறிகுறிகள் கடுமையாக இருந்தால் அல்லது அவசரநிலை என்றால் உடனடியாக மருத்துவ உதவியை நாடுங்கள்.",
+  "hi-IN":"योजना के अनुसार, बुखार, बढ़ता दर्द, लालिमा, सूजन या घाव से स्राव होने पर अस्पताल की देखभाल टीम से संपर्क करें। लक्षण गंभीर हों या आपात स्थिति हो तो तुरंत चिकित्सा सहायता लें."
+ },
+ activity:{
+  "en-IN":"The sample plan says to rest at home and follow the activity limits given by your treating clinician.",
+  "ta-IN":"மாதிரி திட்டத்தின்படி, வீட்டில் ஓய்வெடுத்து, உங்களுக்கு சிகிச்சை அளிக்கும் மருத்துவர் கூறிய செயல்பாட்டு வரம்புகளைப் பின்பற்றுங்கள்.",
+  "hi-IN":"नमूना योजना के अनुसार, घर पर आराम करें और अपने इलाज करने वाले चिकित्सक द्वारा बताई गई गतिविधि सीमाओं का पालन करें."
+ }
+};
+let currentPlan=samplePlan, lastAnswer="", lastKind=null, escalations=[];
+const $=id=>document.getElementById(id);
+function renderPlan(){ $("planText").textContent=currentPlan; }
+renderPlan();
+function addBubble(text,who="assistant",label=who==="assistant"?"CARESPEAK":"You"){
+ const d=document.createElement("div");d.className="bubble "+who;
+ const s=document.createElement("small");s.textContent=label;d.appendChild(s);
+ d.appendChild(document.createTextNode(text));$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight;
+}
+function detect(q){
+ const s=q.toLowerCase();
+ if(/medicine|medication|tablet|pill|dose|மருந்து|மாத்திரை|दवा|गोली|खुराक/.test(s))return "medicine";
+ if(/follow.?up|appointment|visit|when.*hospital|சந்திப்பு|மருத்துவமனை.*எப்போது|अपॉइंटमेंट|मुलाकात/.test(s))return "followup";
+ if(/fever|pain|redness|swelling|wound|காய்ச்சல்|வலி|வீக்கம்|காயம்|बुखार|दर्द|सूजन|घाव/.test(s))return "fever";
+ if(/activity|rest|walk|work|exercise|ஓய்வு|நடக்க|आराम|चलना/.test(s))return "activity";
+ return null;
+}
+function planSupports(kind){
+ const p=currentPlan.toLowerCase();
+ const terms={medicine:["prescribed tablet","twice a day","after food"],followup:["follow-up","appointment"],fever:["fever","increasing pain"],activity:["rest at home","activity limits"]};
+ return terms[kind].some(t=>p.includes(t));
+}
+function escalate(q){
+ const item={id:"CS-"+String(escalations.length+1).padStart(3,"0"),question:q,time:new Date().toLocaleString()};
+ escalations.unshift(item);renderQueue();
+}
+function renderQueue(){
+ $("totalCount").textContent=escalations.length;$("queueCount").textContent=escalations.length+" open";
+ $("queue").innerHTML="";
+ if(!escalations.length){$("queue").innerHTML='<p class="hint">No questions escalated yet.</p>';return;}
+ escalations.forEach(e=>{const d=document.createElement("div");d.className="queue-item";const b=document.createElement("strong");b.textContent=e.id+" · Needs care-team review";const p=document.createElement("p");p.textContent=e.question;const sm=document.createElement("small");sm.textContent=e.time;d.append(b,p,sm);$("queue").appendChild(d);});
+}
+function ask(q){
+ q=q.trim();if(!q)return;
+ addBubble(q,"user");$("question").value="";
+ const kind=detect(q),lang=$("language").value;
+ if(kind && planSupports(kind)){
+  lastKind=kind;
+  lastAnswer=answers[kind][lang]||answers[kind]["en-IN"];
+  addBubble(lastAnswer);
+  prepareQuiz(kind);
+ }else{
+  const msg={
+   "en-IN":"I can’t verify an answer to that question from the loaded discharge plan. I’ve added it to the demo care-team follow-up queue. Please contact your hospital team for guidance.",
+   "ta-IN":"ஏற்றப்பட்ட வெளியேற்றத் திட்டத்தில் இதற்கான பதிலை உறுதிப்படுத்த முடியவில்லை. இந்தக் கேள்வியை மாதிரி மருத்துவக் குழு பின்தொடர்பு பட்டியலில் சேர்த்துள்ளேன். வழிகாட்டுதலுக்கு உங்கள் மருத்துவமனைக் குழுவைத் தொடர்புகொள்ளுங்கள்.",
+   "hi-IN":"लोड की गई डिस्चार्ज योजना में मुझे इस प्रश्न का सत्यापित उत्तर नहीं मिला। मैंने इसे डेमो देखभाल-टीम फॉलो-अप सूची में जोड़ दिया है। मार्गदर्शन के लिए अपनी अस्पताल टीम से संपर्क करें."
+  };
+  lastKind=null;lastAnswer=msg[lang]||msg["en-IN"];escalate(q);addBubble(lastAnswer);
+  $("quizPrompt").textContent="This question is outside the loaded plan, so there is no safe understanding check for it.";
+  $("quizAnswer").innerHTML='<option value="">No check available</option>';$("checkBtn").disabled=true;$("quizFeedback").textContent="";
+ }
+}
+function prepareQuiz(kind){
+ const prompts={
+  medicine:["According to the plan, when should the prescribed tablet be taken?","After food, twice a day","Before sleep only","Whenever symptoms appear"],
+  followup:["When is the sample follow-up appointment?","7 December 2026 at 10:00 AM","Tomorrow morning","No follow-up is listed"],
+  fever:["What should you do if you develop a fever?","Contact the hospital care team","Ignore it","Take an extra dose of medicine"],
+  activity:["What does the plan say about activity?","Rest and follow the clinician’s activity limits","Start intense exercise","Ignore activity limits"]
+ };
+ const item=prompts[kind];$("quizPrompt").textContent=item[0];$("quizAnswer").innerHTML='<option value="">Choose an answer…</option>'+item.slice(1).map((v,i)=>'<option value="'+(i===0?'correct':'wrong')+'">'+v+'</option>').join("");$("checkBtn").disabled=false;$("quizFeedback").textContent="";
+}
+$("checkBtn").onclick=()=>{const v=$("quizAnswer").value;if(!v){$("quizFeedback").textContent="Please choose an answer.";return;}const lang=$("language").value;const feedback={correct:{"en-IN":"Correct — you understood the instruction. If anything is unclear, ask your hospital team.","ta-IN":"சரி — நீங்கள் வழிமுறையைப் புரிந்துகொண்டீர்கள். ஏதேனும் தெளிவில்லையெனில் மருத்துவமனைக் குழுவிடம் கேளுங்கள்.","hi-IN":"सही — आपने निर्देश समझ लिया। कुछ स्पष्ट न हो तो अस्पताल टीम से पूछें."},wrong:{"en-IN":"Not quite. Please listen to the explanation again, then ask your care team if you are still unsure.","ta-IN":"முழுமையாக சரியில்லை. விளக்கத்தை மீண்டும் கேளுங்கள்; இன்னும் சந்தேகம் இருந்தால் மருத்துவக் குழுவிடம் கேளுங்கள்.","hi-IN":"पूरी तरह सही नहीं। कृपया स्पष्टीकरण फिर सुनें और संदेह हो तो देखभाल टीम से पूछें."}};$("quizFeedback").textContent=feedback[v][lang]||feedback[v]["en-IN"];};
+$("sendBtn").onclick=()=>ask($("question").value);
+$("question").addEventListener("keydown",e=>{if(e.key==="Enter")ask($("question").value)});
+$("repeatBtn").onclick=()=>{if(!lastAnswer)return; if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastAnswer);u.lang=$("language").value;speechSynthesis.speak(u)}else $("voiceStatus").textContent="Text-to-speech is not supported in this browser.";};
+$("clearBtn").onclick=()=>{$("chat").innerHTML="";addBubble("Hello! I can explain the discharge instructions in your selected language. What would you like to understand?");lastAnswer="";lastKind=null;$("quizPrompt").textContent="Ask a question first. Then CARESPEAK can check understanding of that instruction.";$("quizAnswer").innerHTML='<option value="">Choose an answer…</option>';$("checkBtn").disabled=true;$("quizFeedback").textContent="";};
+$("resetPlanBtn").onclick=()=>{currentPlan=samplePlan;renderPlan();$("uploadPlan").value="";};
+$("uploadPlan").onchange=async e=>{const f=e.target.files[0];if(!f)return;currentPlan=await f.text();renderPlan();addBubble("A new plain-text discharge plan has been loaded for this browser session. The demo will only answer when its built-in evidence checks find matching plan phrases.");};
+$("clearQueueBtn").onclick=()=>{escalations=[];renderQueue()};
+$("exportBtn").onclick=()=>{if(!escalations.length){alert("There are no follow-ups to export.");return;}const rows=[["ID","Question","Created"],...escalations.map(e=>[e.id,e.question,e.time])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");const blob=new Blob([csv],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="carespeak-followups.csv";a.click();URL.revokeObjectURL(a.href)};
+let recognition=null;
+$("micBtn").onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("voiceStatus").textContent="Speech recognition is not available in this browser. Try Chrome, or type your question.";return;}
+ if(recognition){recognition.stop();recognition=null;return;}
+ recognition=new SR();recognition.lang=$("language").value;recognition.interimResults=false;recognition.maxAlternatives=1;
+ $("voiceStatus").textContent="Listening… speak your question."; $("voiceStatus").className="status live";
+ recognition.onresult=e=>{$("question").value=e.results[0][0].transcript;$("voiceStatus").textContent="Speech captured. Press Ask to submit.";};
+ recognition.onerror=e=>{$("voiceStatus").textContent="Microphone/speech error: "+e.error+". You can type instead.";};
+ recognition.onend=()=>{$("voiceStatus").className="status";recognition=null;};
+ recognition.start();
+};
+$("language").onchange=()=>{if(recognition)recognition.stop();};
+</script>
+</body>
+</html>
