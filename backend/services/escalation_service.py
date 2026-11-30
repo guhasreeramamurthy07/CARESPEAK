@@ -3,7 +3,7 @@ import sqlite3
 import uuid
 from datetime import datetime, timezone
 
-DATABASE = "carespeak.db"
+from database import get_db_connection
 
 
 def create_escalation(question: str, language: str = "English"):
@@ -13,7 +13,7 @@ def create_escalation(question: str, language: str = "English"):
     ticket_id = str(uuid.uuid4())[:8].upper()
     created_at = datetime.now(timezone.utc).isoformat()
 
-    connection = sqlite3.connect(DATABASE)
+    connection = get_db_connection()
 
     try:
         connection.execute("""
@@ -58,8 +58,7 @@ def create_escalation(question: str, language: str = "English"):
 
 
 def get_all_escalations():
-    connection = sqlite3.connect(DATABASE)
-    connection.row_factory = sqlite3.Row
+    connection = get_db_connection()
 
     try:
         rows = connection.execute("""
@@ -78,7 +77,7 @@ def update_escalation_status(ticket_id: str, status: str):
     if status not in ["Pending review", "Reviewed"]:
         raise ValueError("Invalid status.")
 
-    connection = sqlite3.connect(DATABASE)
+    connection = get_db_connection()
 
     try:
         cursor = connection.execute(
@@ -106,7 +105,7 @@ def update_escalation_status(ticket_id: str, status: str):
 
 
 def get_escalation_analytics():
-    connection = sqlite3.connect(DATABASE)
+    connection = get_db_connection()
 
     try:
         total = connection.execute(

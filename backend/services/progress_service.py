@@ -1,13 +1,12 @@
 
-import sqlite3
 import uuid
 from datetime import datetime, timezone
 
-DATABASE = "carespeak.db"
+from database import get_db_connection
 
 
 def initialize_progress_table():
-    connection = sqlite3.connect(DATABASE)
+    connection = get_db_connection()
 
     try:
         connection.execute("""
@@ -32,7 +31,7 @@ def add_recovery_task(task_name: str, description: str = ""):
     task_id = str(uuid.uuid4())[:8].upper()
     created_at = datetime.now(timezone.utc).isoformat()
 
-    connection = sqlite3.connect(DATABASE)
+    connection = get_db_connection()
 
     try:
         connection.execute("""
@@ -73,8 +72,7 @@ def add_recovery_task(task_name: str, description: str = ""):
 
 def get_recovery_tasks():
 
-    connection = sqlite3.connect(DATABASE)
-    connection.row_factory = sqlite3.Row
+    connection = get_db_connection()
 
     try:
         rows = connection.execute("""
@@ -93,7 +91,7 @@ def update_recovery_task(task_id: str, status: str):
     if status not in ["Pending", "Completed"]:
         raise ValueError("Invalid task status.")
 
-    connection = sqlite3.connect(DATABASE)
+    connection = get_db_connection()
 
     try:
         cursor = connection.execute("""
@@ -118,7 +116,7 @@ def update_recovery_task(task_id: str, status: str):
 
 def get_progress_summary():
 
-    connection = sqlite3.connect(DATABASE)
+    connection = get_db_connection()
 
     try:
         total = connection.execute(

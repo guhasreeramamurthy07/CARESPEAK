@@ -1,10 +1,9 @@
-
+import database as db
 import pytest
 from fastapi.testclient import TestClient
 
 from main import app
-import services.escalation_service as escalation_service
-import services.progress_service as progress_service
+import database
 
 
 @pytest.fixture
@@ -40,14 +39,15 @@ def test_empty_safety_message(client):
 
 
 def test_escalation_and_analytics(client, tmp_path, monkeypatch):
-    database = tmp_path / "test_escalation.db"
+    
+
+    database_file = tmp_path / "test_escalation.db"
 
     monkeypatch.setattr(
-        escalation_service,
-        "DATABASE",
-        str(database)
-    )
-
+        db,
+        "DATABASE_PATH",
+        database_file
+        )
     response = client.post(
         "/escalate",
         json={
@@ -66,13 +66,13 @@ def test_escalation_and_analytics(client, tmp_path, monkeypatch):
 
 
 def test_recovery_progress(client, tmp_path, monkeypatch):
-    database = tmp_path / "test_progress.db"
+    database_file = tmp_path / "test_progress.db"
 
     monkeypatch.setattr(
-        progress_service,
-        "DATABASE",
-        str(database)
-    )
+        db,
+        "DATABASE_PATH",
+        database_file
+        )
 
     response = client.post(
         "/progress/tasks",
@@ -106,8 +106,8 @@ def test_recovery_progress(client, tmp_path, monkeypatch):
 
 
 def test_view_care_team_escalations(client, tmp_path, monkeypatch):
-    database = tmp_path / "test_escalation_view.db"
-    monkeypatch.setattr(escalation_service, "DATABASE", str(database))
+    database_file = tmp_path / "test_escalation_view.db"
+    monkeypatch.setattr(db, "DATABASE_PATH", database_file)
 
     # Create a test ticket
     response = client.post(
@@ -128,9 +128,8 @@ def test_view_care_team_escalations(client, tmp_path, monkeypatch):
 
 
 def test_update_care_team_ticket_status(client, tmp_path, monkeypatch):
-    database = tmp_path / "test_escalation_update.db"
-    monkeypatch.setattr(escalation_service, "DATABASE", str(database))
-
+    database_file = tmp_path / "test_escalation_update.db"
+    monkeypatch.setattr(db, "DATABASE_PATH", database_file)
     # Create a test ticket
     response = client.post(
         "/escalate",
