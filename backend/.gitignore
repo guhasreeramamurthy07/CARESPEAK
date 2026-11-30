@@ -1,0 +1,17 @@
+
+# Secret API keys
+.env
+
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Uploaded documents
+uploads/
+
+# Database files
+*.db
