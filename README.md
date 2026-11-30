@@ -1,52 +1,96 @@
 # CARESPEAK — Understand Care. In Your Language.
 
-A browser-based hackathon prototype for voice-first, multilingual explanations of hospital discharge instructions.
+**A voice-first, multilingual hospital discharge companion.**
 
-## Run locally
-1. Unzip the project.
-2. Open `index.html` in Google Chrome or Microsoft Edge.
-3. Allow microphone permission when prompted.
-4. Choose English, Tamil, or Hindi.
-5. Try the sample questions shown in the app.
+CARESPEAK helps patients and caregivers understand clinician-approved hospital discharge instructions in English, Tamil, and Hindi. It supports voice and text questions, simple explanations, understanding checks, and escalation of questions that cannot be safely answered.
 
-No installation, API key, database, or server is required for this demo.
+## Problem
 
-## Demo questions
-- “When should I take my medicine?”
-- “When is my follow-up?”
-- “What should I do if I have a fever?”
-- “Can I drive tomorrow?” (should be escalated because the sample plan does not cover it)
+Patients and caregivers may struggle to understand discharge instructions after leaving the hospital, especially when instructions are complex or not available in their preferred language. Misunderstanding instructions can affect recovery and follow-up care.
 
-## Features
-- Language selection (English, Tamil, Hindi)
-- Voice input using browser Web Speech API where supported
-- Text-based questions
-- Simple, pre-reviewed sample explanations
-- Spoken answers using browser speech synthesis
-- Basic understanding workflow can be demonstrated verbally; a structured quiz can be added next
+## Solution
+
+CARESPEAK provides a simple multilingual interface to help users understand their discharge instructions and identify questions that need attention from their care team.
+
+## Key features
+
+- English, Tamil, and Hindi language options
+- Voice input where browser support is available
+- Text-based questions and spoken responses
+- Explanations based on approved discharge information
 - Safe fallback for unsupported questions
-- Local care-team escalation queue and CSV export
-- Upload a plain-text (`.txt`) discharge plan for the prototype evidence display
+- Care-team escalation workflow
+- Sample patient data for demonstration
 
-## Important prototype limitations
-- The sample patient and instructions are fictional.
-- Answers are a small curated demo set, not a production-grade medical AI.
-- Uploading a new `.txt` file updates the displayed plan; the prototype's answer matcher is intentionally conservative and does not automatically generate new answers from uploaded content.
-- Speech recognition quality and available voices depend on the browser, operating system, and network.
-- The escalation queue is local to the browser and is not sent to a real hospital.
-- This is not for diagnosis, treatment decisions, prescriptions, or emergencies.
+## Technology
 
-## Suggested next development steps
-1. Add document parsing and retrieval (PDF/DOCX) with citations to exact instruction passages.
-2. Add a clinician-reviewed content workflow and authenticated hospital dashboard.
-3. Add patient comprehension checks with teach-back questions derived from approved instructions.
-4. Add secure backend, encryption, audit logs, consent, retention controls, and role-based access.
-5. Conduct clinical, language, accessibility, and security validation before any real patient use.
+- Frontend: HTML, CSS, JavaScript
+- Voice: Browser Web Speech API and speech synthesis
+- Containerization: Docker and Docker Compose
+- Backend: FastAPI and Python (backend integration is under development)
+- Database: SQLite (backend component)
+- AI: Gemini API (backend component)
 
-## Suggested demo script
-1. Select Tamil.
-2. Ask the medicine question by voice.
-3. Tap “Repeat answer” to hear the Tamil response.
+## Run the frontend locally
+
+1. Clone or download this repository.
+2. Open `index.html` in Google Chrome or Microsoft Edge.
+3. Choose English, Tamil, or Hindi.
+4. Try the sample questions.
+
+Microphone support depends on browser permissions and compatibility.
+
+## Run using Docker
+
+Install Docker Desktop, open a terminal in the repository folder, and run:
+
+```bash
+docker compose up -d
+```
+
+Open:
+
+http://localhost:3000
+
+To stop:
+
+```bash
+docker compose down
+```
+
+The current Docker Compose setup serves the frontend. It does not yet start the FastAPI backend.
+
+## Backend
+
+The planned backend uses FastAPI, SQLite, and Gemini. Backend API integration with the frontend is still in progress.
+
+Copy `.env.example` to `.env` when configuring the backend and add your own API key locally. Never commit real API keys or secrets.
+
+## Safety and limitations
+
+- All sample patient information is fictional.
+- This is a hackathon prototype, not a clinical product.
+- It does not diagnose conditions, prescribe medicines, or change treatment instructions.
+- Unsupported or unverified questions should be escalated rather than answered with guesses.
+- The local prototype escalation queue is not a live hospital notification system.
+- Clinical, security, privacy, and language validation are required before real-world use.
+
+## Future development
+
+- Reliable PDF and scanned-document extraction
+- Source-grounded answers with references to discharge instructions
+- Clinician-reviewed multilingual content
+- Secure patient and care-team authentication
+- Hospital dashboard and escalation notifications
+- Improved teach-back and recovery progress tracking
+
+## Demo flow
+
+1. Select a language.
+2. Ask a sample discharge-related question.
+3. Hear or read the explanation.
 4. Ask an unsupported question.
-5. Show the care-team follow-up queue and export its CSV.
-6. Explain that the demo uses fictional patient data and that real deployment requires hospital integration and clinical governance.
+5. Demonstrate safe escalation.
+6. Explain the prototype's limitations and future plans.
+
+**CARESPEAK — Understand Care. In Your Language.**
