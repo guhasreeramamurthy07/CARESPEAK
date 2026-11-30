@@ -134,8 +134,35 @@ function detect(q){
 }
 function planSupports(kind){
  const p=currentPlan.toLowerCase();
- const terms={medicine:["prescribed tablet","twice a day","after food"],followup:["follow-up","appointment"],fever:["fever","increasing pain"],activity:["rest at home","activity limits"]};
- return terms[kind].some(t=>p.includes(t));
+ const terms={
+  medicine:[
+   "prescribed tablet",
+   "after food",
+   "twice a day",
+   "5 days"
+  ],
+  followup:[
+   "follow-up",
+   "7 december 2026",
+   "10:00 am"
+  ],
+  fever:[
+   "fever",
+   "increasing pain",
+   "redness",
+   "swelling",
+   "discharge from the wound"
+  ],
+  activity:[
+   "rest at home",
+   "activity limits",
+   "treating clinician"
+  ]
+ };
+
+ return Boolean(terms[kind] &&
+   terms[kind].every(t=>p.includes(t))
+ );
 }
 function escalate(q){
  const item={id:"CS-"+String(escalations.length+1).padStart(3,"0"),question:q,time:new Date().toLocaleString()};
